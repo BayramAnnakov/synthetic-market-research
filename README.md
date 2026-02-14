@@ -16,37 +16,43 @@ The key insight from the paper: asking an LLM for a number (1-5) gives poor resu
 
 ## Installation
 
-### As a Claude Code skill
+### As a Claude Code skill (personal — available in all projects)
 
 ```bash
-claude skill add bayramannakov/synthetic-market-research
+git clone https://github.com/BayramAnnakov/synthetic-market-research.git ~/.claude/skills/synthetic-market-research
 ```
 
-### Manual setup
+### As a project skill (available only in one project)
 
 ```bash
-git clone https://github.com/bayramannakov/synthetic-market-research.git
-cd synthetic-market-research
-pip install -r requirements.txt
+git clone https://github.com/BayramAnnakov/synthetic-market-research.git .claude/skills/synthetic-market-research
+```
+
+### Prerequisites
+
+The skill uses `sentence-transformers` for local SSR (no API keys needed). Install once:
+
+```bash
+pip install sentence-transformers "numpy<2"
 ```
 
 ## Usage
 
 ### Interactive mode
 ```
-/synthetic-research
+/synthetic-market-research
 ```
 Walks you through: concept → personas → responses → SSR analysis → report.
 
 ### Quick mode
 ```
-/synthetic-research --quick "AI tool that writes personalized cold emails for SDRs, $49/mo"
+/synthetic-market-research --quick "AI tool that writes personalized cold emails for SDRs, $49/mo"
 ```
 Runs with default personas and purchase intent scale.
 
 ### Comparative mode
 ```
-/synthetic-research
+/synthetic-market-research
 > Compare concepts
 ```
 Test 2-4 product variants, pricing tiers, or positioning options side-by-side.
