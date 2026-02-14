@@ -16,15 +16,37 @@ The key insight from the paper: asking an LLM for a number (1-5) gives poor resu
 
 ## Installation
 
+### Option 1: npx (recommended)
+
 ```bash
 npx skills add BayramAnnakov/synthetic-market-research
 ```
 
-Add `-g` to install globally (available in all projects):
+Add `-g` to install globally (available in all your projects):
 
 ```bash
 npx skills add BayramAnnakov/synthetic-market-research -g
 ```
+
+### Option 2: Manual (no Node.js required)
+
+Clone the repo into your AI tool's skills directory:
+
+| Tool | Personal (global) | Project-level |
+|------|-------------------|---------------|
+| **Claude Code** | `~/.claude/skills/` | `.claude/skills/` |
+| **Cursor** | `~/.cursor/skills/` | `.cursor/skills/` |
+| **Windsurf** | `~/.codeium/windsurf/skills/` | `.windsurf/skills/` |
+| **Codex** | `~/.codex/skills/` | `.agents/skills/` |
+
+Example for Claude Code (personal):
+
+```bash
+git clone https://github.com/BayramAnnakov/synthetic-market-research.git \
+  ~/.claude/skills/synthetic-market-research
+```
+
+Or download the [ZIP from GitHub](https://github.com/BayramAnnakov/synthetic-market-research/archive/refs/heads/master.zip) and unzip into the appropriate directory.
 
 ### Prerequisites
 
