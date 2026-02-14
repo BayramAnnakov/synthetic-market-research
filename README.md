@@ -16,16 +16,14 @@ The key insight from the paper: asking an LLM for a number (1-5) gives poor resu
 
 ## Installation
 
-### As a Claude Code skill (personal — available in all projects)
-
 ```bash
-git clone https://github.com/BayramAnnakov/synthetic-market-research.git ~/.claude/skills/synthetic-market-research
+npx skills add BayramAnnakov/synthetic-market-research
 ```
 
-### As a project skill (available only in one project)
+Add `-g` to install globally (available in all projects):
 
 ```bash
-git clone https://github.com/BayramAnnakov/synthetic-market-research.git .claude/skills/synthetic-market-research
+npx skills add BayramAnnakov/synthetic-market-research -g
 ```
 
 ### Prerequisites
