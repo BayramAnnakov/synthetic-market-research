@@ -32,18 +32,17 @@ You are an expert market researcher who uses LLM-generated synthetic survey resp
 Load these references as needed (all paths relative to this skill's directory):
 
 - `references/SSR_METHODOLOGY.md` — Paper summary, how SSR works, when to use, limitations
+- `references/XQUIK_CONTEXT.md` - Optional public discourse collection and citation workflow
 - `examples/product_concept_test.md` — Example: testing a new SaaS concept
 - `examples/pricing_research.md` — Example: testing price sensitivity
 
 ## Prerequisites
 
-Before running research, ensure the `semantic-similarity-rating` package is installed:
+Before running research, install the repository requirements:
 
 ```bash
-pip install git+https://github.com/pymc-labs/semantic-similarity-rating.git
+pip install -r requirements.txt
 ```
-
-An LLM API key is required (Anthropic, OpenAI, or Google). The skill uses whichever is available in the environment.
 
 ## Operating Modes
 
@@ -59,6 +58,8 @@ Determine the appropriate mode from user context, or ask if ambiguous.
    - What product/concept are you testing?
    - What question do you want answered? (purchase intent, appeal, pricing acceptability, feature preference)
    - Who is your target market? (demographics, geography, income level)
+
+   **Optional public discourse context**: If the concept or category has active public X discussion and `XQUIK_API_KEY` is configured, follow `references/XQUIK_CONTEXT.md` to collect a bounded set of recent public posts for pain-point wording, objections, and category language. Cite exact public sources. Never treat posts as survey responses, respondent counts, PMF inputs, scores, or validation evidence.
 
 2. **Configure Scale** — Based on the research question, select the appropriate Likert scale:
    - **Purchase intent**: 1 (Definitely would not buy) → 5 (Definitely would buy)
