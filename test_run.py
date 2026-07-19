@@ -13,6 +13,8 @@ from datetime import datetime
 import numpy as np
 from sentence_transformers import SentenceTransformer
 
+from ssr import compute_ssr_pmf
+
 # --- Concept ---
 CONCEPT = """MeetingMind — An AI copilot that joins your video calls (Zoom/Google Meet/Teams),
 takes real-time notes, identifies action items, and generates a structured summary
@@ -143,26 +145,6 @@ REFERENCE_SETS = {
 }
 
 
-def compute_ssr_pmf(response_embs: np.ndarray, ref_embs: np.ndarray, epsilon: float = 0.0) -> np.ndarray:
-    """Core SSR: convert response embeddings to PMFs over Likert scale."""
-    resp_norm = response_embs / np.linalg.norm(response_embs, axis=1, keepdims=True)
-    ref_norm = ref_embs / np.linalg.norm(ref_embs, axis=1, keepdims=True)
-
-    cos = (1 + resp_norm @ ref_norm.T) / 2
-
-    cos_min = cos.min(axis=1, keepdims=True)
-    numerator = cos - cos_min
-
-    if epsilon > 0:
-        min_indices = np.argmin(cos, axis=1)
-        for i, idx in enumerate(min_indices):
-            numerator[i, idx] += epsilon
-
-    denominator = numerator.sum(axis=1, keepdims=True)
-    denominator = np.where(denominator == 0, 1e-10, denominator)
-    return numerator / denominator
-
-
 def main():
     print("=" * 70)
     print("SYNTHETIC MARKET RESEARCH TEST: MeetingMind")
@@ -261,10 +243,10 @@ def main():
 
     print(f"  Overall Score: {overall_score:.2f} / 5.00")
     print(f"  Verdict: {verdict}")
-    print(f"\n  Benchmarks (from PyMC Labs paper):")
-    print(f"    Successful consumer products: ~3.8-4.2")
-    print(f"    Average product concept: ~3.5")
-    print(f"    Weak concept: < 3.0")
+    print("\n  Benchmarks (from PyMC Labs paper):")
+    print("    Successful consumer products: ~3.8-4.2")
+    print("    Average product concept: ~3.5")
+    print("    Weak concept: < 3.0")
 
     # Save report
     os.makedirs("output", exist_ok=True)

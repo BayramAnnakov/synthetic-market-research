@@ -50,11 +50,17 @@ Or download the [ZIP from GitHub](https://github.com/BayramAnnakov/synthetic-mar
 
 ### Prerequisites
 
-The skill uses `sentence-transformers` for local SSR (no API keys needed). Install once:
+Install the repository requirements:
 
 ```bash
-pip install sentence-transformers "numpy<2"
+pip install -r requirements.txt
 ```
+
+Optional public X discourse context can be collected with Xquik before the
+synthetic workflow. See
+[references/XQUIK_CONTEXT.md](references/XQUIK_CONTEXT.md) for the bounded
+collection and citation rules. X posts remain source context, never synthetic
+respondents or validation evidence.
 
 ## Usage
 
